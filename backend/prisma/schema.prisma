@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum RepositoryStatus {
+  PENDING
+  INDEXING
+  INDEXED
+  FAILED
+}
+
+enum IndexingJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  repositories Repository[]
+
+  @@map("users")
+}
+
+model Repository {
+  id        String           @id @default(cuid())
+  userId    String
+  githubUrl String           @db.VarChar(500)
+  owner     String           @db.VarChar(191)
+  name      String           @db.VarChar(191)
+  branch    String           @default("main") @db.VarChar(191)
+  commitSha String?          @db.VarChar(191)
+  status    RepositoryStatus @default(PENDING)
+  indexedAt DateTime?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files        RepositoryFile[]
+  indexingJobs IndexingJob[]
+
+  @@unique([userId, githubUrl])
+  @@index([userId])
+  @@map("repositories")
+}
+
+model RepositoryFile {
+  id           String   @id @default(cuid())
+  repositoryId String
+  path         String   @db.Text
+  pathHash     String   @db.VarChar(64)
+  fileName     String   @db.VarChar(255)
+  extension    String?  @db.VarChar(32)
+  language     String?  @db.VarChar(100)
+  size         Int      @default(0)
+  fileSha      String?  @db.VarChar(64)
+  content      String?  @db.LongText
+  isBinary     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@unique([repositoryId, pathHash])
+  @@index([repositoryId])
+  @@index([repositoryId, language])
+  @@map("repository_files")
+}
+
+model IndexingJob {
+  id             String            @id @default(cuid())
+  repositoryId   String
+  status         IndexingJobStatus @default(QUEUED)
+  totalFiles     Int               @default(0)
+  processedFiles Int               @default(0)
+  failedFiles    Int               @default(0)
+  errorMessage   String?           @db.Text
+  startedAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId])
+  @@index([repositoryId, status])
+  @@map("indexing_jobs")
+}

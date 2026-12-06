@@ -1,0 +1,95 @@
+
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules/
+**/node_modules/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# Next.js
+# ==========================================
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+
+# ==========================================
+# Build & Generated Output
+# ==========================================
+dist/
+build/
+coverage/
+
+# Generated Prisma Client
+backend/generated/prisma/
+
+# ==========================================
+# Logs & Debug Files
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Testing & Temporary Files
+# ==========================================
+.nyc_output/
+*.tmp
+*.temp
+.temp/
+.tmp/
+
+# ==========================================
+# Operating System
+# ==========================================
+.DS_Store
+.DS_Store?
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# IDE & Editor
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# ==========================================
+# Package Manager Cache
+# ==========================================
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+
+# ==========================================
+# Runtime & Process Files
+# ==========================================
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================
+# Miscellaneous
+# ==========================================
+*.bak
+*.orig
+*.rej
