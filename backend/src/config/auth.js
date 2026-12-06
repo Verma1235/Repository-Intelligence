@@ -3,6 +3,7 @@ import "dotenv/config";
 
 const JWT_SECRET = process.env.AUTH_JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.AUTH_JWT_EXPIRES_IN || "7d";
+
 const AUTH_COOKIE_NAME =
   process.env.AUTH_COOKIE_NAME || "ri_auth_token";
 
@@ -12,6 +13,8 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
   );
 }
 
+const isProduction = process.env.NODE_ENV === "production";
+
 export const authConfig = {
   jwtSecret: JWT_SECRET,
   jwtExpiresIn: JWT_EXPIRES_IN,
@@ -19,8 +22,8 @@ export const authConfig = {
 
   cookieOptions: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
     path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   },
