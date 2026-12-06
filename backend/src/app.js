@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 
 import databaseRoutes from "./routes/database.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import repositoryRoutes from "./routes/repository.routes.js";
 
 const app = express();
 
@@ -40,6 +41,9 @@ app.use("/api/auth", authRoutes);
 
 // Database routes
 app.use("/api/database", databaseRoutes);
+
+// Repository routes
+app.use("/api/repositories", repositoryRoutes);
 
 // 404 handler
 app.use((req, res) => {
